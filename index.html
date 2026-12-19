@@ -1595,7 +1595,7 @@ function dashboard(){
   '<h2 class="div-title">B \u00b7 Intellectual investigations</h2><div class="tiles-grid">'+
   '<a class="tile live" href="#lab-history"><h3>Historical Verification</h3><p>'+DATA.investigations.length+' claims from the Indus Valley to colonial India. Check the sources and write your own finding.</p><span class="more">Open the library \u2192</span></a>'+
   ['Mathematics','Probability','Logic','Engineering','Pattern Recognition','Thought Experiments'].map(soon).join('')+'</div>'+
-  '<p class="note" style="margin-top:32px">Your writing here stays in this browser. Nothing is sent anywhere, so please do not type personal details.</p>'+
+  '<p class="note" style="margin-top:32px">Your writing here stays in this browser. Nothing is sent anywhere, so please do not type personal details.'+(window.TP_COUNTING?' This site also counts visits anonymously, without cookies.':'')+'</p>'+
   '<p class="note" style="margin-top:8px">Reports are drafts that point to sources, not final answers. Last reviewed 19 December 2026. Check anything you rely on.</p>';
 }
 
@@ -1745,6 +1745,11 @@ return {has:function(id){return !!byId(id)},render:function(view,id){show(view,i
 <script>
 (function(){
 var LINKEDIN="https://www.linkedin.com/in/venkata-sai-tarun-kasiraju-539538213/";
+/* Visitor counter. Leave GOATCOUNTER_CODE empty to keep it off. To turn it on, put your GoatCounter site code between the quotes, for example "tarun" for tarun.goatcounter.com. */
+var GOATCOUNTER_CODE="";
+window.TP_COUNTING=!!GOATCOUNTER_CODE;
+if(GOATCOUNTER_CODE&&/^[a-z0-9-]+$/i.test(GOATCOUNTER_CODE)){var gcs=document.createElement('script');gcs.async=true;gcs.src='https://gc.zgo.at/count.js';gcs.setAttribute('data-goatcounter','https://'+GOATCOUNTER_CODE+'.goatcounter.com/count');document.head.appendChild(gcs)}
+
 var PROJECTS=[
 {name:"Vedic Chronometer",status:"Live · v7.2",
  text:"A Telugu Panchangam that follows Andhra Pradesh and Telangana traditions, built as a single HTML file. It computes sunrise, Chandramana Masa and Lahiri ayanamsa, warns about Panchaka, and shows a sub-day clock in yāma, daṇḍa and muhūrta. It installs as a PWA, and a Play Store release is next.",
