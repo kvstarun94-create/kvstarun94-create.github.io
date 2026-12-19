@@ -3,18 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TarunProfessional</title>
+<meta name="description" content="Tarun, Hyderabad. Trust &amp; Safety operations, projects including the Vedic Chronometer and a flapping-wing micro air vehicle, and The Thinking Lab, an interactive historical verification exercise.">
+<meta name="theme-color" content="#0e6b67">
+<meta property="og:title" content="TarunProfessional">
+<meta property="og:description" content="Tarun, Hyderabad. Trust &amp; Safety operations, projects including the Vedic Chronometer and a flapping-wing micro air vehicle, and The Thinking Lab, an interactive historical verification exercise.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e6b67'/%3E%3Cpath d='M5 20c7-9 15-11 22-8-6 0-11 2-14 6z' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
 <body>
-<title>TarunProfessional</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
 /* Layout: one column. Name beside a rotating wireframe wing, then projects, a visit abacus, about and links. */
-:root{--bg:#f2f5f7;--surface:#fff;--fg:#14202b;--muted:#566774;--line:#d3dbe1;--accent:#0e6b67;--accent-ink:#fff;
+:root{--bg:#f2f5f7;--surface:#fff;--fg:#14202b;--muted:#566774;--line:#d3dbe1;--accent:#0e6b67;--accent-ink:#fff;--bad:#9a3324;
 --display:"Space Grotesk","Helvetica Neue",Arial,sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d151c;--surface:#131e27;--fg:#e5ecf0;--muted:#93a4b1;--line:#25333d;--accent:#52c5b9;--accent-ink:#06201e;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0d151c;--surface:#131e27;--fg:#e5ecf0;--muted:#93a4b1;--line:#25333d;--accent:#52c5b9;--accent-ink:#06201e;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d151c;--surface:#131e27;--fg:#e5ecf0;--muted:#93a4b1;--line:#25333d;--accent:#52c5b9;--accent-ink:#06201e;--bad:#f0907f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d151c;--surface:#131e27;--fg:#e5ecf0;--muted:#93a4b1;--line:#25333d;--accent:#52c5b9;--accent-ink:#06201e;--bad:#f0907f;color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font:16px/1.65 var(--body);padding-block:0 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 a{color:var(--accent);text-underline-offset:3px}
@@ -58,15 +64,101 @@ footer{border-top:1px solid var(--line);padding-top:20px;color:var(--muted)}
 .points{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px;max-width:62ch}
 .points li::marker{color:var(--accent)}
 .note{font:12px var(--mono);color:var(--muted);margin:0}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:4px;padding:8px 14px;font:13px var(--mono)}.skip:focus{left:max(16px,env(safe-area-inset-left,0px));z-index:50;outline:2px solid var(--fg);outline-offset:2px}
+main:focus{outline:none}
 .more{font:13px var(--mono)}
+.jumble{display:flex;flex-direction:column;gap:12px;max-width:62ch}
+.tiles{display:flex;flex-wrap:wrap;gap:6px}
+.tiles span{font:600 20px var(--mono);min-width:2.1ch;padding:6px 9px;text-align:center;background:var(--surface);border:1px solid var(--line);border-bottom:2px solid var(--accent);border-radius:4px}
+.jhint{margin:0}
+.jrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.jrow input{flex:1 1 180px;min-width:0;font:16px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:8px 10px;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:4px}
+.jrow input:focus-visible,.ghost:focus-visible,button.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.btn{border:0;font-family:inherit;cursor:pointer;align-self:auto}
+.ghost{font:500 14px var(--body);padding:8px 14px;background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:4px;cursor:pointer}
+.ghost:disabled,button.btn:disabled{opacity:.45;cursor:default}
+#jmsg{margin:0;min-height:1.65em;font-weight:500}
 .paper{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:8px}
 .paper p{margin:0;max-width:62ch}
 .paper .cite{font:12px/1.6 var(--mono);color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.crumb{font:12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:32px 0 0}
+.crumb a{color:var(--muted)}
+#lab h1:focus{outline:none}
+.lab-sub{color:var(--muted);max-width:54ch;margin:0 0 8px}
+.lab-quote{margin:24px 0 0;font:600 clamp(22px,4vw,30px)/1.25 var(--display);letter-spacing:-.01em;max-width:24em}
+.div-title{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:40px 0 12px;padding-top:24px;border-top:1px solid var(--line)}
+.tiles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;gap:6px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:6px;color:var(--fg);text-decoration:none;min-width:0}
+.tile h3{font:600 18px/1.25 var(--display);margin:0}
+.tile p{margin:0;font-size:14px;color:var(--muted)}
+.tile.live{border-color:var(--accent)}
+.tile.live:hover{background:var(--bg)}
+.tile.soon{border-style:dashed;background:transparent}
+.filters{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;margin:24px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chipbtn{font:12px var(--mono);padding:5px 10px;border:1px solid var(--line);border-radius:3px;background:transparent;color:var(--muted);cursor:pointer}
+.chipbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chipbtn:focus-visible,.fsel select:focus-visible,.field textarea:focus-visible,.field select:focus-visible,.field input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fsel{display:flex;flex-direction:column;gap:4px;font:12px var(--mono);color:var(--muted)}
+.fsel select{font:14px var(--body);padding:6px 8px;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:4px}
+.period h2{font:600 20px var(--display);margin:32px 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.period h2 span{font:12px var(--mono);color:var(--muted)}
+.inv-list{display:grid;gap:12px}
+.inv{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.inv:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.inv h3{font:600 19px/1.25 var(--display);margin:0}
+.inv h3 a{color:var(--fg);text-decoration:none}
+.inv h3 a::after{content:"";position:absolute;inset:0}
+.inv:hover h3 a{color:var(--accent);text-decoration:underline}
+.inv p{margin:0}
+.inv .subj{color:var(--muted);font-size:14px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 8px}
+.pill{font:12px var(--mono);padding:2px 8px;border:1px solid var(--line);border-radius:3px;color:var(--muted)}
+.empty{color:var(--muted);font-style:italic;margin:0}
+.ws-head{display:flex;flex-direction:column;gap:8px;margin:16px 0 0}
+.ws-head .title{margin:0}
+.ws-sec{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.ws-sec>h2{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+.specimen{background:var(--surface);border:1px dashed var(--muted);padding:20px 22px;display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+.specimen .tag{font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.specimen blockquote{margin:0;font:500 clamp(20px,3.4vw,26px)/1.4 var(--display)}
+.ws-sec p{max-width:62ch}
+.ws-sec ol{max-width:62ch;padding-left:1.3em;display:grid;gap:4px}
+.src-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.src{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.src h3{font:600 17px/1.3 var(--display);margin:0}
+.src p{margin:0;font-size:15px}
+.src .by{color:var(--muted);font-size:14px}
+.form{display:flex;flex-direction:column;gap:16px;max-width:62ch}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font:500 14px var(--body)}
+.field .help{font-size:13px;color:var(--muted);margin:0}
+.field textarea,.field select,.field input{font:16px/1.5 var(--body);padding:8px 10px;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:4px;width:100%;min-width:0}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.status{font:12px var(--mono);padding:2px 8px;border:1px solid var(--accent);color:var(--accent);border-radius:3px;white-space:nowrap}
+.status.mid{border-style:dashed;border-color:var(--muted);color:var(--muted)}
+.status.bad{border-color:var(--bad);color:var(--bad)}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;margin-bottom:16px}
+.cmp .panel{margin-bottom:0}
+.panel h3{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+.panel p,.panel ul,.panel blockquote{margin:0}
+.panel ul{padding-left:1.1em;display:grid;gap:6px}
+.panel blockquote{font-style:italic;color:var(--muted)}
+.ladder{list-style:none;padding:0!important;display:grid;gap:10px}
+.ladder li{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.found{display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
+.found:first-of-type{border-top:0;padding-top:0}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font:13px var(--mono)}
+@media (max-width:640px){.cmp{grid-template-columns:minmax(0,1fr)}.specimen{padding:16px}}
 </style>
 
+<button class="skip" type="button" id="skip">Skip to content</button>
 <div class="wrap">
-<div class="bar"><a class="home" href="#home">TarunProfessional</a><nav aria-label="Sections"><a href="#projects">Projects</a><a href="#about">About</a></nav></div>
-<main>
+<div class="bar"><a class="home" href="#home">TarunProfessional</a><nav aria-label="Sections"><a href="#projects">Projects</a><a href="#about">About</a><a href="#lab">Lab</a></nav></div>
+<main id="main" tabindex="-1">
 <div data-view="home" class="hero">
   <div><p class="where">Hyderabad</p><h1>Tarun</h1>
   <p class="lede">I work in Trust &amp; Safety operations: escalations, root cause analysis and geo-data quality for global platforms. I also build software.</p></div>
@@ -94,17 +186,1568 @@ footer{border-top:1px solid var(--line);padding-top:20px;color:var(--muted)}
   <ul class="points"><li>Ran verification and quality review workflows for location data.</li><li>Identified policy-sensitive and inaccurate content affecting platform integrity.</li><li>Mentored new team members and contributed to process improvements.</li><li>Kept quality high across high-volume queues.</li></ul></article>
 </div></section>
 
+<section class="block" data-view="home"><h2>Thinking Lab</h2><div class="body"><p>Don't inherit conclusions. Investigate them. In the Lab you read a historical claim, open the sources, write your own finding and compare it with an evidence report.</p><a class="more" href="#lab">Enter the Lab →</a></div></section>
+
+<section class="block" data-view="home"><h2>Puzzle</h2><div class="body"><div class="jumble">
+  <p class="cap">Unscramble the word</p>
+  <div id="jtiles" class="tiles" aria-label="Scrambled letters"></div>
+  <p class="jhint" id="jhint"></p>
+  <form id="jform"><label class="cap" for="jguess">Your answer</label>
+  <div class="jrow"><input id="jguess" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn" type="submit" id="jcheck">Check</button><button class="ghost" type="button" id="jshow">Show me</button><button class="ghost" type="button" id="jnext">Next word</button></div></form>
+  <p id="jmsg" role="status" aria-live="polite"></p>
+  <p class="note" id="jscore"></p>
+</div></div></section>
+
 <section class="block" data-view="home about"><h2>Contact</h2><div class="body"><dl id="contact"></dl></div></section>
+<div id="lab" class="lab" data-view="lab lab-history lab-inv"></div>
 </main>
 <footer><span>TarunProfessional · Hyderabad · 17.39° N, 78.49° E</span></footer>
 </div>
 
+<script type="application/json" id="lab-data">
+{
+ "periods": [
+  {
+   "id": "ancient",
+   "label": "Ancient Civilisations"
+  },
+  {
+   "id": "classical",
+   "label": "Classical Antiquity"
+  },
+  {
+   "id": "medieval",
+   "label": "Medieval World"
+  },
+  {
+   "id": "precolumbian",
+   "label": "Pre-Columbian Civilisations"
+  },
+  {
+   "id": "colonial",
+   "label": "Colonial History"
+  },
+  {
+   "id": "modern",
+   "label": "Modern History"
+  }
+ ],
+ "instructions": [
+  "Read the claim carefully and decide which parts you could check.",
+  "Open the sources on the research desk and read them yourself.",
+  "Quote the part you think is inaccurate or unsupported, then write your corrected version and your reasoning.",
+  "Submit your findings to compare them with the evidence report."
+ ],
+ "investigations": [
+  {
+   "id": "001",
+   "period": "ancient",
+   "subject": "Indus Valley Civilisation",
+   "title": "The Lost Language",
+   "difficulty": "Intermediate",
+   "description": "A claim about the Indus script and the language behind it.",
+   "claim": "The Indus Valley Civilisation's written language has been successfully deciphered, and researchers have confirmed that its inhabitants spoke Sanskrit.",
+   "status": "open",
+   "leads": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2721819/",
+    "https://www.cambridge.org/core/journals/antiquity/article/abs/dravidian-and-the-decipherment-of-the-indus-script/95829F98B2E723C5331A58DAD09BDFEE",
+    "https://cahc.jainuniversity.ac.in/assets/ijhs/Vol54_2_2019__Art01.pdf"
+   ],
+   "context": "The Indus Valley, or Harappan, Civilisation flourished in the north-western Indian subcontinent in the third millennium BCE. Its people left many short inscriptions on seals and other objects.",
+   "sources": [
+    {
+     "n": 1,
+     "title": "Dravidian and the Decipherment of the Indus Script",
+     "author": "T. Burrow",
+     "publisher": "Cambridge University Press (journal Antiquity, vol. 43, no. 172)",
+     "type": "Secondary",
+     "kind": "Scholarly article",
+     "date": "December 1969",
+     "url": "https://www.cambridge.org/core/journals/antiquity/article/dravidian-and-the-decipherment-of-the-indus-script/95829F98B2E723C5331A58DAD09BDFEE",
+     "note": "Only the abstract is publicly visible. It was written in 1969, so ask what may have changed since."
+    },
+    {
+     "n": 2,
+     "title": "Can AI Crack the Code to the Indus Script? A New Study Ignites Debate",
+     "author": "Candida Moss",
+     "publisher": "National Geographic",
+     "type": "Secondary",
+     "kind": "News feature",
+     "date": "4 December 2026",
+     "url": "https://www.nationalgeographic.com/history/article/indus-script-ai-debate",
+     "note": "Added by the Lab, not from the original list. It reports on a preprint that has not been peer reviewed, and on critics' responses."
+    },
+    {
+     "n": 3,
+     "title": "Structure of Indus Script",
+     "author": "Nisha Yadav",
+     "publisher": "Indian Journal of History of Science, vol. 54, no. 2 (hosted by Jain University)",
+     "type": "Secondary",
+     "kind": "Scholarly article",
+     "date": "June 2019",
+     "url": "https://cahc.jainuniversity.ac.in/assets/ijhs/Vol54_2_2019__Art01.pdf",
+     "note": "Title, author and issue were confirmed from the journal's contents page. The article text has not been read for this Lab, so no claim below rests on it."
+    },
+    {
+     "n": 4,
+     "title": "Article on PubMed Central (title not yet confirmed)",
+     "author": "",
+     "publisher": "PubMed Central, US National Library of Medicine",
+     "type": "Not yet checked",
+     "kind": "",
+     "date": "",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2721819/",
+     "note": "This link is from the original research list. Its title and contents have not been checked, so no claim below rests on it."
+    }
+   ],
+   "report": {
+    "correction": "The Indus script has not been deciphered, and scholars have not agreed on what language, if any, it records.",
+    "explanation": "The claim bundles two assertions. That the script is deciphered is contradicted by both sources that were read. That Sanskrit has been confirmed is a proposal that remains disputed, not a result. As written, neither part is supported.",
+    "inaccuracies": [
+     {
+      "quote": "has been successfully deciphered",
+      "status": "contradicted",
+      "refs": [
+       1,
+       2
+      ],
+      "text": "Burrow (1969) states that the script had resisted all attempts at decipherment. In December 2026, National Geographic reported that no consensus exists, that a recent decipherment claim comes from a preprint that has not been peer reviewed, and that critics say the script has not been deciphered."
+     },
+     {
+      "quote": "researchers have confirmed that its inhabitants spoke Sanskrit",
+      "status": "unsupported",
+      "refs": [
+       1,
+       2
+      ],
+      "text": "Neither source reports a confirmed language. Burrow says it is not known what language the script recorded. The 2026 article lists Sanskrit as one of several languages that have been proposed or tested, and says some scholars have suggested a Sanskrit relation. A proposal is not a confirmation."
+     }
+    ],
+    "ladder": [
+     {
+      "text": "The Indus script has been deciphered.",
+      "status": "contradicted"
+     },
+     {
+      "text": "Researchers have confirmed that the Indus people spoke Sanskrit.",
+      "status": "unsupported"
+     },
+     {
+      "text": "The language behind the script is Sanskrit.",
+      "status": "disputed"
+     },
+     {
+      "text": "The script records language at all.",
+      "status": "disputed"
+     },
+     {
+      "text": "There is no agreed reading of the script and no agreed language behind it.",
+      "status": "strong"
+     }
+    ],
+    "uncertainties": [
+     "Which language or language family the script records, if it records language at all.",
+     "Whether any new statistical or AI-based method can be tested properly. In the 2026 article, Rajesh Rao says a much longer inscription, or a bilingual one, would be needed to confirm a decipherment."
+    ],
+    "disagreements": [
+     "Which languages fit: the 2026 article says Early Dravidian, Sanskrit and Munda were tested in one preprint, with Tamil judged the best fit, and that some scholars posit a Sanskrit relation.",
+     "Whether the method is reliable: critics say it is too flexible, and one argues it can be gamed by showing that Japanese could be made to read the same seal.",
+     "Whether the script is linguistic at all: the article mentions a separate study that questions this."
+    ],
+    "note": "This report draws on one 1969 journal abstract and one December 2026 news article. Two other sources on the original list have not been checked. No current specialist review was read. Treat it as a starting point and test it against your own research."
+   },
+   "learn": "Split a compound claim into its parts and test each one separately. Here, “deciphered” and “confirmed Sanskrit” are different assertions with different evidence. Also notice how the limits of the evidence, such as short inscriptions and no bilingual text, restrict what anyone can confirm, and compare sources from different eras to see what has and has not changed.",
+   "deskNote": "All of these are secondary sources, which means they interpret evidence rather than being the evidence itself."
+  },
+  {
+   "id": "002",
+   "period": "ancient",
+   "subject": "Ancient Egypt",
+   "title": "The Pyramid Builders",
+   "difficulty": "Introductory",
+   "description": "A claim about who built the Giza pyramids.",
+   "claim": "The Egyptian pyramids were constructed entirely by enslaved people.",
+   "status": "open",
+   "leads": [
+    "https://giza.fas.harvard.edu/faq/",
+    "https://anthrosource.onlinelibrary.wiley.com/doi/full/10.1111/apaa.12111"
+   ],
+   "context": "The Great Pyramids of Giza were built in Dynasty 4 of Egypt's Old Kingdom for the pharaohs Khufu, Khafre and Menkaure.",
+   "deskNote": "None of these is a primary source. The graffiti, work logs, bakeries and tombs that they describe are the primary evidence.",
+   "sources": [
+    {
+     "n": 1,
+     "title": "Frequently Asked Questions (Digital Giza)",
+     "author": "",
+     "publisher": "Giza Project at Harvard University",
+     "type": "Secondary",
+     "kind": "Research project web page",
+     "date": "Undated",
+     "url": "https://giza.fas.harvard.edu/faq/",
+     "note": "It states its figures as 'likely'. It does not mention conscripted labour."
+    },
+    {
+     "n": 2,
+     "title": "Who Built the Pyramids?",
+     "author": "Jonathan Shaw",
+     "publisher": "Harvard Magazine",
+     "type": "Secondary",
+     "kind": "Magazine feature",
+     "date": "July–August 2003",
+     "url": "https://www.harvardmagazine.com/2003/07/who-built-the-pyramids.html",
+     "note": "Added by the Lab, not from the original list. It reports Mark Lehner's findings and views as of 2003, so later work may differ."
+    },
+    {
+     "n": 3,
+     "title": "Neighborhood to National Network: Pyramid Settlements of Giza",
+     "author": "Mark Lehner",
+     "publisher": "Archeological Papers of the American Anthropological Association, vol. 30, no. 1, pp. 20–38",
+     "type": "Secondary",
+     "kind": "Scholarly article",
+     "date": "July 2019",
+     "url": "https://anthrosource.onlinelibrary.wiley.com/doi/full/10.1111/apaa.12111",
+     "note": "Only a library catalogue record with part of the abstract was read, not the article. Nothing below relies on more than that abstract."
+    }
+   ],
+   "report": {
+    "correction": "The sources read describe an organised workforce, many of them Egyptians, that was housed and fed near the site. They do not support the idea that the pyramids were built by slaves.",
+    "explanation": "The sources reviewed do not support the idea of an enslaved workforce. They describe a large, organised workforce that was fed and housed near the site and that included skilled workers. How workers were recruited and how large the workforce was remain open questions.",
+    "inaccuracies": [
+     {
+      "quote": "constructed entirely by enslaved people",
+      "status": "contradicted",
+      "refs": [
+       1,
+       2
+      ],
+      "text": "The Digital Giza FAQ says the pyramids were not built by slaves and describes a workforce that was likely 20,000 to 30,000 native Egyptians, paid in food. The 2003 Harvard Magazine article says the builders were not slaves, although slaves existed in Egypt, and describes a workers' town, bakeries and tombs found by Mark Lehner's team."
+     },
+     {
+      "quote": "entirely",
+      "status": "contradicted",
+      "refs": [
+       1,
+       2,
+       3
+      ],
+      "text": "The sources describe a mixed, organised workforce: skilled craftsmen and manual labourers, a permanent community and rotating crews. Lehner's 2019 abstract describes a settlement of about 20 hectares, laid out by central authorities to house and support the builders."
+     }
+    ],
+    "ladder": [
+     {
+      "text": "The pyramids were built by slaves.",
+      "status": "contradicted"
+     },
+     {
+      "text": "The builders were organised workers, many of them native Egyptians, who were housed and fed near the site.",
+      "status": "strong"
+     },
+     {
+      "text": "Some workers owed compulsory labour service to the state.",
+      "status": "plausible"
+     },
+     {
+      "text": "The size of the workforce is known.",
+      "status": "disputed"
+     },
+     {
+      "text": "Exactly how each worker was recruited is known.",
+      "status": "insufficient"
+     }
+    ],
+    "uncertainties": [
+     "How workers were recruited and how long each served.",
+     "The size of the workforce at any one time."
+    ],
+    "disagreements": [
+     "Workforce size: the Digital Giza FAQ says 20,000 to 30,000, while Harvard Magazine reports that recent assessments run as low as a few thousand and cites Herodotus's figure of 100,000 as one estimate.",
+     "Pay or obligation: the FAQ says workers were paid in food, while Lehner, in the 2003 article, describes them as owing labour service (bak), which he says does not mean slavery. The two sources frame the system differently."
+    ],
+    "note": "This report draws on two Harvard web pages and the abstract of one 2019 article. The article's full text was not read. Treat it as a starting point and test it against your own research."
+   },
+   "learn": "Separate evidence from interpretation. Graffiti, bakeries, work logs and tombs are evidence, and the articles interpret them. Notice too how a single word like “entirely” makes a claim easy to test, because one counter-example is enough to break it."
+  },
+  {
+   "id": "003",
+   "period": "ancient",
+   "subject": "Mesopotamia",
+   "title": "The First Law",
+   "difficulty": "Introductory",
+   "description": "A claim about the earliest written laws and who they protected.",
+   "claim": "The Code of Hammurabi was the first written legal code in human history, establishing equal justice for everyone.",
+   "status": "open",
+   "leads": [
+    "https://avalon.law.yale.edu/ancient/hammint.asp",
+    "https://sourcebooks.fordham.edu/ancient/hamcode.asp"
+   ],
+   "context": "Hammurabi was king of Babylon in the 18th century BCE. His laws were carved on a stone monument and are among the best known texts of ancient Mesopotamia.",
+   "deskNote": "Source 2 is a translation of the primary text, the code itself. The others interpret it.",
+   "sources": [
+    {
+     "n": 1,
+     "title": "The Code of Hammurabi (introduction)",
+     "author": "Charles F. Horne",
+     "publisher": "The Avalon Project, Lillian Goldman Law Library, Yale Law School",
+     "type": "Secondary",
+     "kind": "Introduction to a translation",
+     "date": "1915",
+     "url": "https://avalon.law.yale.edu/ancient/hammint.asp",
+     "note": "Written in 1915. The page calls the code the earliest known example of a ruler publicly proclaiming laws, but also says Hammurabi reorganised an older legal system. It was written before the Ur-Nammu tablet was found."
+    },
+    {
+     "n": 2,
+     "title": "Code of Hammurabi, c. 1780 BCE (translation by L. W. King)",
+     "author": "L. W. King, translator",
+     "publisher": "Ancient History Sourcebook, Internet History Sourcebooks Project, Fordham University",
+     "type": "Translation of a primary text",
+     "kind": "Translation of the text itself",
+     "date": "Text c. 1780 BCE",
+     "url": "https://sourcebooks.web.fordham.edu/ancient/hamcode.asp",
+     "note": "The page reproduces an early-1900s English translation, so it is not the original text. Law numbers depend on the edition. Check how translators render terms for social groups, especially Laws 196, 198 and 199."
+    },
+    {
+     "n": 3,
+     "title": "Code of Ur-Nammu: The Oldest Law Code in the World",
+     "author": "Joshua J. Mark",
+     "publisher": "World History Encyclopedia",
+     "type": "Secondary",
+     "kind": "Encyclopedia article",
+     "date": "22 April 2026",
+     "url": "https://www.worldhistory.org/Code_of_Ur-Nammu/",
+     "note": "Added by the Lab, not from the original list. It is a general-audience article, so check its claims against specialist sources when you can."
+    }
+   ],
+   "report": {
+    "correction": "The Code of Hammurabi was not the oldest known written legal code, and it did not give equal justice to everyone. It set different penalties for different social groups.",
+    "explanation": "The claim bundles two assertions and both fail. An older code, the Code of Ur-Nammu, is dated centuries earlier. And the text of Hammurabi's laws sets different penalties for the same injury depending on who was injured.",
+    "inaccuracies": [
+     {
+      "quote": "the first written legal code in human history",
+      "status": "contradicted",
+      "refs": [
+       1,
+       3
+      ],
+      "text": "World History Encyclopedia (2026) dates the Code of Ur-Nammu to about 2100 to 2050 BCE, centuries before Hammurabi, and says it survives on a clay tablet found in Iraq in 1948. The 1915 Avalon introduction calls Hammurabi's code the earliest known public proclamation of laws, but it was written before that tablet was found, and it also says Hammurabi reorganised an older legal system."
+     },
+     {
+      "quote": "establishing equal justice for everyone",
+      "status": "contradicted",
+      "refs": [
+       2
+      ],
+      "text": "In the King translation, Law 196 sets bodily retaliation for putting out another man's eye. Law 198 sets a fine of one gold mina when the injured person is a freed man, and Law 199 sets a payment of half the value when the injured person is a man's slave. The same injury leads to different penalties."
+     }
+    ],
+    "ladder": [
+     {
+      "text": "The Code of Hammurabi is the first written legal code.",
+      "status": "contradicted"
+     },
+     {
+      "text": "The Code of Ur-Nammu is older than Hammurabi's code.",
+      "status": "strong"
+     },
+     {
+      "text": "Hammurabi's code gave equal justice to everyone.",
+      "status": "contradicted"
+     },
+     {
+      "text": "Penalties in Hammurabi's code could depend on the status of the injured person.",
+      "status": "strong"
+     },
+     {
+      "text": "Hammurabi's code was the earliest law code that has been found.",
+      "status": "contradicted"
+     }
+    ],
+    "uncertainties": [
+     "'Oldest known' means oldest found so far. The Avalon introduction says earlier legal sets existed but are lost, and new finds could change the answer.",
+     "The sources read show what the code says, not how courts applied it."
+    ],
+    "disagreements": [
+     "What 'first' should mean: the first law collection, the first surviving one, or the first publicly proclaimed by a ruler. The 1915 introduction and the 2026 article answer 'which is earliest?' differently, partly because the Ur-Nammu tablet was found in 1948."
+    ],
+    "note": "This report draws on a 1915 introduction, an English translation of the code and a 2026 encyclopedia article. Specialist scholarship was not read. Treat it as a starting point and test it against your own research."
+   },
+   "learn": "Check absolute words such as “first” and “everyone” against the evidence. “First” depends on what has been found, so it can change when new sources turn up, as the Ur-Nammu tablet did after the 1915 introduction was written. “Everyone” can be tested by reading the primary text itself."
+  },
+  {
+   "id": "004",
+   "period": "classical",
+   "subject": "Ancient Greece",
+   "title": "Democracy for Everyone?",
+   "difficulty": "Introductory",
+   "description": "A claim about who could take part in Athenian democracy.",
+   "claim": "Ancient Athens established a democratic system in which every resident could participate in government.",
+   "status": "open",
+   "leads": [
+    "https://academic.oup.com/yale-scholarship-online/book/15876/chapter-abstract/170769913"
+   ],
+   "context": "Classical Athens, in the fifth century BCE, is famous for its democracy. The lectures on the desk describe who held political rights.",
+   "deskNote": "All of these are secondary sources. The two lectures are transcripts of spoken teaching, so the wording is conversational.",
+   "sources": [
+    {
+     "n": 1,
+     "title": "CLCV 205, Lecture 15: Athenian Democracy",
+     "author": "Donald Kagan",
+     "publisher": "Yale University, Open Yale Courses",
+     "type": "Secondary",
+     "kind": "Lecture transcript",
+     "date": "Date not shown on the page",
+     "url": "https://oyc.yale.edu/node/915",
+     "note": "Added by the Lab, not from the original list. It does not use the word 'metic' and does not describe a specific citizenship law."
+    },
+    {
+     "n": 2,
+     "title": "CLCV 205, Lecture 16: Athenian Democracy (cont.)",
+     "author": "Donald Kagan",
+     "publisher": "Yale University, Open Yale Courses",
+     "type": "Secondary",
+     "kind": "Lecture transcript",
+     "date": "Date not shown on the page",
+     "url": "https://oyc.yale.edu/node/916",
+     "note": "Added by the Lab, not from the original list. It does not discuss resident foreigners as a separate group."
+    },
+    {
+     "n": 3,
+     "title": "Chapter on Yale Scholarship Online (title not yet confirmed)",
+     "author": "",
+     "publisher": "Oxford University Press (Yale Scholarship Online)",
+     "type": "Not yet checked",
+     "kind": "",
+     "date": "",
+     "url": "https://academic.oup.com/yale-scholarship-online/book/15876/chapter-abstract/170769913",
+     "note": "This link is from the original research list. It could not be identified or opened, so no claim below rests on it."
+    }
+   ],
+   "report": {
+    "correction": "Athens had a democratic system, but political participation was limited to adult male citizens of native parentage. Women, enslaved people and resident foreigners were excluded.",
+    "explanation": "The claim is right that Athens developed a democratic system, but wrong about who could take part. The word 'resident' hides the key question: who counted as a citizen?",
+    "inaccuracies": [
+     {
+      "quote": "every resident could participate in government",
+      "status": "contradicted",
+      "refs": [
+       1,
+       2
+      ],
+      "text": "Lecture 15 says political access was limited to adult male citizens of native parentage, and that resident aliens, slaves, women and males under twenty could not vote, hold office or serve on juries. Lecture 16 describes women and slaves as excluded from political life."
+     }
+    ],
+    "ladder": [
+     {
+      "text": "Every resident of Athens could take part in government.",
+      "status": "contradicted"
+     },
+     {
+      "text": "Adult male citizens had political rights in a democratic system.",
+      "status": "strong"
+     },
+     {
+      "text": "Women could not vote, hold office or serve on juries, and the assembly was open to adult male citizens.",
+      "status": "strong"
+     },
+     {
+      "text": "Resident foreigners and enslaved people were excluded.",
+      "status": "strong"
+     },
+     {
+      "text": "The share of the population that was excluded can be stated precisely.",
+      "status": "insufficient"
+     }
+    ],
+    "uncertainties": [
+     "What share of the people living in Athens were citizens. The lectures read here give no figures.",
+     "How and when citizenship rules were set or changed. Lecture 15 mentions reforms in the 450s under Pericles but does not describe a citizenship law."
+    ],
+    "disagreements": [
+     "No scholarly disagreement about the exclusions appears in the lectures read. A question for your own research: how should the exclusions affect whether we call Athens a democracy?"
+    ],
+    "note": "This report draws on two lecture transcripts from one course. A third listed source could not be opened. Treat it as a starting point and test it against your own research."
+   },
+   "learn": "Define your terms. Words like “resident” and “democracy” hide the key question of who counted. Reading a source for who was included, not only for whether a vote existed, turns a vague statement into one you can check."
+  },
+  {
+   "id": "005",
+   "period": "classical",
+   "subject": "Mauryan Empire",
+   "title": "Ashoka's Transformation",
+   "difficulty": "Intermediate",
+   "description": "A claim about what changed for Ashoka after the Kalinga War.",
+   "claim": "After the Kalinga War, Ashoka completely abandoned warfare and never again employed military force.",
+   "status": "open",
+   "leads": [
+    "https://link.springer.com/chapter/10.1007/978-3-030-68042-8_4",
+    "https://en.wikisource.org/wiki/Asoka_-_the_Buddhist_Emperor_of_India/Chapter_4"
+   ],
+   "context": "Ashoka ruled the Mauryan Empire in the third century BCE. Rock Edict XIII describes his conquest of Kalinga and his reaction to it.",
+   "deskNote": "Source 2 includes a century-old translation of the edict itself. The other two are secondary books.",
+   "sources": [
+    {
+     "n": 1,
+     "title": "The Aśokan Empire (in A Buddhist Approach to International Relations)",
+     "author": "W. J. Long",
+     "publisher": "Palgrave Macmillan",
+     "type": "Secondary",
+     "kind": "Book chapter",
+     "date": "2021",
+     "url": "https://link.springer.com/chapter/10.1007/978-3-030-68042-8_4",
+     "note": "Full text was visible. It frames Ashoka through international relations, so it is not a specialist study of the inscriptions."
+    },
+    {
+     "n": 2,
+     "title": "Asoka, the Buddhist Emperor of India, Chapter 4: The Rock Edicts",
+     "author": "",
+     "publisher": "Wikisource (public-domain book transcription)",
+     "type": "Translation of a primary text",
+     "kind": "Translation of the edicts inside a secondary book",
+     "date": "Early 1900s (the page shows no date)",
+     "url": "https://en.wikisource.org/wiki/Asoka_-_the_Buddhist_Emperor_of_India/Chapter_4",
+     "note": "The page does not name its author. It is believed to be Vincent A. Smith's 1901 book, but that comes from outside the page. The translation is old, and it marks one word, sara, as uncertain. Ashoka's own words reach us only through translation."
+    },
+    {
+     "n": 3,
+     "title": "Asoka (Heritage of India series)",
+     "author": "James M. Macphail",
+     "publisher": "Heritage of India series, scanned copy on Internet Archive",
+     "type": "Secondary",
+     "kind": "Book",
+     "date": "Year not stated on the page read",
+     "url": "https://dn760001.eu.archive.org/0/items/asoka00macp/asoka00macp.pdf",
+     "note": "Added by the Lab, not from the original list. Only the first part of the text was read."
+    }
+   ],
+   "report": {
+    "correction": "Rock Edict XIII records Ashoka's remorse over the Kalinga conquest and a turn towards 'conquest by dhamma'. The sources read show that he ended expansion, but they do not show that he never used force again.",
+    "explanation": "The first half of the claim is well supported: the edict records remorse and a change of aim. The second half goes further than the sources do. One chapter says he kept his army, and the edict itself allows force in some cases.",
+    "inaccuracies": [
+     {
+      "quote": "completely abandoned warfare",
+      "status": "plausible",
+      "refs": [
+       1,
+       2,
+       3
+      ],
+      "text": "The sources say he renounced wars of conquest. Long says he did not disband his army and kept defensive force. Macphail says he made no further attempts to extend his territory. 'Completely' is stronger than that."
+     },
+     {
+      "quote": "never again employed military force",
+      "status": "unsupported",
+      "refs": [
+       1,
+       2
+      ],
+      "text": "None of the sources read says that no force was ever used afterwards. Long notes that the edict allows his heirs to fight if they must, with 'mercy and light punishments'. The edict also addresses the forest peoples. Macphail says Kalinga was 'apparently' his last campaign, which is hedged."
+     }
+    ],
+    "ladder": [
+     {
+      "text": "Ashoka expressed remorse over the Kalinga conquest.",
+      "status": "strong"
+     },
+     {
+      "text": "Ashoka gave up wars of conquest, according to his own edict and later writers.",
+      "status": "strong"
+     },
+     {
+      "text": "Ashoka kept an army and treasury.",
+      "status": "plausible"
+     },
+     {
+      "text": "Ashoka never used military force again.",
+      "status": "unsupported"
+     },
+     {
+      "text": "Ashoka completely abandoned all warfare and force.",
+      "status": "unsupported"
+     }
+    ],
+    "uncertainties": [
+     "Whether any later military action took place is not answered by the sources read.",
+     "The edict is Ashoka's own account, so it shows how he chose to present himself."
+    ],
+    "disagreements": [
+     "Interpretation: Long reads the kept army as 'Buddhist realism', while the older sources read here stress the moral turn. They place the emphasis differently."
+    ],
+    "note": "This report draws on one 2021 chapter, an old translation inside a 1901-era book, and part of a third book. No specialist study of the inscriptions was read. Treat it as a starting point and test it against your own research."
+   },
+   "learn": "Notice the gap between a source's evidence and a claim's reach. An edict can prove a ruler regretted a war without proving he never fought again. Words like 'completely' and 'never' ask for much more evidence than a statement of remorse."
+  },
+  {
+   "id": "006",
+   "period": "classical",
+   "subject": "Ancient Rome",
+   "title": "The Fall of Rome",
+   "difficulty": "Introductory",
+   "description": "A claim about what ended in 476 CE.",
+   "claim": "The Roman Empire ended completely in 476 CE when Germanic forces conquered Rome.",
+   "status": "open",
+   "leads": [
+    "https://www.britannica.com/place/Byzantine-Empire",
+    "https://www.metmuseum.org/essays/byzantium-330-1453"
+   ],
+   "context": "In 476 CE the last western emperor, Romulus Augustulus, was deposed. The eastern half of the Roman Empire, ruled from Constantinople, carried on.",
+   "deskNote": "All three are secondary. The Britannica link from the original list could not be opened, and the Met essay is the same essay under its real address.",
+   "sources": [
+    {
+     "n": 1,
+     "title": "Last Roman Emperor Is Deposed",
+     "author": "",
+     "publisher": "EBSCO Research Starters",
+     "type": "Secondary",
+     "kind": "Encyclopedia-style entry",
+     "date": "2019",
+     "url": "https://ebsco.com/research-starters/history/last-roman-emperor-deposed",
+     "note": "Added by the Lab, not from the original list. No author is shown."
+    },
+    {
+     "n": 2,
+     "title": "Byzantine Empire",
+     "author": "Mark Cartwright",
+     "publisher": "World History Encyclopedia",
+     "type": "Secondary",
+     "kind": "Encyclopedia article",
+     "date": "19 September 2018, updated 27 November 2025",
+     "url": "https://www.worldhistory.org/Byzantine_Empire/",
+     "note": "Added by the Lab, not from the original list. It lists 476 as one proposed start of the Byzantine period. It does not mention Odoacer."
+    },
+    {
+     "n": 3,
+     "title": "Byzantium (ca. 330–1453)",
+     "author": "Sarah T. Brooks",
+     "publisher": "The Metropolitan Museum of Art, Heilbrunn Timeline of Art History",
+     "type": "Secondary",
+     "kind": "Museum essay",
+     "date": "October 2001, revised October 2009",
+     "url": "https://www.metmuseum.org/essays/byzantium-ca-330-1453",
+     "note": "The original list gave a slightly different address. This essay does not mention 476 or Odoacer. It covers the sacks of Rome in 410 and 455 and the fall of Constantinople in 1453."
+    },
+    {
+     "n": 4,
+     "title": "Britannica, Byzantine Empire (could not be opened)",
+     "author": "",
+     "publisher": "Not yet checked",
+     "type": "Not yet checked",
+     "kind": "",
+     "date": "",
+     "url": "https://www.britannica.com/place/Byzantine-Empire",
+     "note": "This link is from the original research list. Its title and contents have not been confirmed, and nothing in the report rests on it."
+    }
+   ],
+   "report": {
+    "correction": "The western Roman imperial government ended in 476 CE, when Odoacer deposed Romulus Augustulus. The eastern empire, ruled from Constantinople, continued until 1453.",
+    "explanation": "The sources agree that 476 marks the end of the line of western emperors, and that the eastern empire survived for almost another thousand years. 'Ended completely' does not fit that.",
+    "inaccuracies": [
+     {
+      "quote": "ended completely in 476 CE",
+      "status": "contradicted",
+      "refs": [
+       1,
+       2,
+       3
+      ],
+      "text": "EBSCO says the Eastern Roman Empire at Constantinople survived and lasted until 1453. World History Encyclopedia says most historians agree it ended on 29 May 1453. The Met essay also ends its account at the fall of Constantinople in 1453."
+     },
+     {
+      "quote": "when Germanic forces conquered Rome",
+      "status": "plausible",
+      "refs": [
+       1
+      ],
+      "text": "EBSCO says a German mercenary general, Odoacer, deposed Romulus Augustulus on 4 September 476 and proclaimed himself king of Italy. It describes a deposition,. 'Conquered' is a simplification."
+     }
+    ],
+    "ladder": [
+     {
+      "text": "The Roman Empire ended completely in 476 CE.",
+      "status": "contradicted"
+     },
+     {
+      "text": "The western imperial line ended in 476 CE when Odoacer deposed Romulus Augustulus.",
+      "status": "strong"
+     },
+     {
+      "text": "The Eastern Roman Empire continued until 1453.",
+      "status": "strong"
+     },
+     {
+      "text": "Historians agree on one date for the 'fall of Rome'.",
+      "status": "disputed"
+     }
+    ],
+    "uncertainties": [
+     "What 'Rome' and 'the empire' mean in the claim: the city, the western government, or the whole state.",
+     "The sources read are short general accounts and say little about everyday life after 476."
+    ],
+    "disagreements": [
+     "Dating: World History Encyclopedia lists 476 as only one proposed start of the Byzantine period, so scholars do not all draw the line in the same place."
+    ],
+    "note": "This report draws on three general reference pages. The Britannica page from the original list could not be opened. Treat it as a starting point and test it against your own research."
+   },
+   "learn": "A single date can hide a longer process. Ask what exactly ended, here the western emperors, and what continued, here the eastern state. Separating the parts of a claim often shows that one part is right and another is not."
+  },
+  {
+   "id": "007",
+   "period": "medieval",
+   "subject": "Medieval China",
+   "title": "The Great Wall",
+   "difficulty": "Introductory",
+   "description": "A claim about how the Great Wall was built.",
+   "claim": "The Great Wall of China was constructed as one continuous structure during the reign of a single emperor.",
+   "status": "open",
+   "leads": [
+    "https://whc.unesco.org/en/list/438/",
+    "https://afe.easia.columbia.edu/china/geog/maps.htm"
+   ],
+   "context": "The Great Wall is a system of walls, towers and passes built across northern China. It is listed as a UNESCO World Heritage property.",
+   "deskNote": "Both sources are secondary. The Columbia page gives only a short note on the wall.",
+   "sources": [
+    {
+     "n": 1,
+     "title": "The Great Wall",
+     "author": "",
+     "publisher": "UNESCO World Heritage Centre",
+     "type": "Secondary",
+     "kind": "Heritage listing",
+     "date": "Inscribed 1987; page undated",
+     "url": "https://whc.unesco.org/en/list/438/",
+     "note": "It names the Qin, Spring and Autumn, Western Han and Ming periods and gives a length of over 20,000 km. The English page has no explicit sentence on when most surviving sections were built."
+    },
+    {
+     "n": 2,
+     "title": "Maps of China (Asia for Educators)",
+     "author": "",
+     "publisher": "Columbia University, Asia for Educators",
+     "type": "Secondary",
+     "kind": "Teaching resource",
+     "date": "Undated",
+     "url": "https://afe.easia.columbia.edu/china/geog/maps.htm",
+     "note": "The page lists a map overlay titled 'The Great Wall and the Grand Canal' but gives only its title. The text says the wall was first completed under the Qin and that brick-faced walls came in the Ming."
+    },
+    {
+     "n": 3,
+     "title": "Monument to imperial ambition (review of The Great Wall: China against the World, 1000 BC to AD 2000, by Julia Lovell)",
+     "author": "Delia Davin",
+     "publisher": "Times Higher Education",
+     "type": "Secondary",
+     "kind": "Book review",
+     "date": "12 January 2007",
+     "url": "https://www.timeshighereducation.com/node/83079",
+     "note": "Added by the Lab, not from the original list. This is a review, so it reports the book's view secondhand. It says the Qin wall was largely tamped earth, was not continuous, and was absent where mountains already served as barriers."
+    }
+   ],
+   "report": {
+    "correction": "The Great Wall is a system of defensive structures built, joined and rebuilt across many dynasties, not one structure built under one emperor.",
+    "explanation": "Both sources describe a long, layered building history. UNESCO and Columbia say the Qin joined earlier sections around 220 BCE, which gives the single-emperor idea something to start from. A review of Julia Lovell's book says the Qin wall was largely earth and not continuous, so that point is disputed. Construction went on for centuries and the brick sections are from the Ming.",
+    "inaccuracies": [
+     {
+      "quote": "one continuous structure",
+      "status": "contradicted",
+      "refs": [
+       1,
+       2,
+       3
+      ],
+      "text": "UNESCO describes walls, horse tracks, watch towers, fortresses and passes, a property of over 20,000 km. It names early sections from different periods, including rammed-earth sections from the Western Han. Columbia says early walls were rammed earth and brick-faced walls came later. The Times Higher Education review of Julia Lovell's book says the Qin wall was not continuous, and calls the idea of a continuous 2,000-year wall a myth."
+     },
+     {
+      "quote": "during the reign of a single emperor",
+      "status": "contradicted",
+      "refs": [
+       1,
+       2
+      ],
+      "text": "UNESCO says that around 220 BCE, under Qin Shi Huang, existing sections were joined, and that construction continued up to the Ming dynasty (1368–1644). Columbia says the wall was first completed in the Qin dynasty, linking earlier segments."
+     }
+    ],
+    "ladder": [
+     {
+      "text": "The Great Wall was built in one reign.",
+      "status": "contradicted"
+     },
+     {
+      "text": "The Qin dynasty joined earlier walls into a larger system around 220 BCE.",
+      "status": "plausible"
+     },
+     {
+      "text": "Construction and rebuilding continued across many dynasties up to the Ming.",
+      "status": "strong"
+     },
+     {
+      "text": "Most of the wall visitors see today dates from the Ming period.",
+      "status": "plausible"
+     }
+    ],
+    "uncertainties": [
+     "Neither source says how much of the surviving wall dates from each period.",
+     "Neither source says whether the Qin wall was continuous."
+    ],
+    "disagreements": [
+     "No disagreement between the two sources appears. They differ in detail: UNESCO names more periods than the Columbia page.",
+     "How continuous the Qin wall was: UNESCO and Columbia say the Qin joined earlier walls into one system, while the review of Lovell's book says it was largely earth and not continuous."
+    ],
+    "note": "This report draws on two short institutional pages and one book review. No archaeological study and none of the specialist books themselves were read. Treat it as a starting point and test it against your own research."
+   },
+   "learn": "Check whether a name refers to one thing or to many. 'The Great Wall' sounds like a single object, but the sources describe many walls built at different times. A claim about 'it' depends on what 'it' means."
+  },
+  {
+   "id": "008",
+   "period": "medieval",
+   "subject": "Medieval Africa",
+   "title": "The Wealth of Mansa Musa",
+   "difficulty": "Intermediate",
+   "description": "A claim about what we know of Mansa Musa and how we know it.",
+   "claim": "Mansa Musa's wealth was known only through legends, with no historical accounts documenting his reign.",
+   "status": "open",
+   "leads": [
+    "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/thirteenth-and-fourteenth-century-kings-of-mali/F6837FD917408E5ACDFF65500ECA04DE"
+   ],
+   "context": "Mansa Musa ruled the Mali Empire in the early fourteenth century and made a pilgrimage to Mecca through Cairo in 1324.",
+   "deskNote": "Source 1 shows only an abstract. Source 2 is a translated excerpt of a medieval writer. Source 3 is an encyclopedia and the weakest of the three.",
+   "sources": [
+    {
+     "n": 1,
+     "title": "The Thirteenth- and Fourteenth-Century Kings of Mali",
+     "author": "N. Levtzion",
+     "publisher": "Journal of African History, vol. 4, no. 3, pp. 341–353 (Cambridge University Press)",
+     "type": "Secondary",
+     "kind": "Scholarly article",
+     "date": "November 1963",
+     "url": "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/thirteenth-and-fourteenthcentury-kings-of-mali1/F6837FD917408E5ACDFF65500ECA04DE",
+     "note": "Abstract only, behind a paywall. Nothing below relies on more than the abstract. It is from 1963."
+    },
+    {
+     "n": 2,
+     "title": "Kingdom of Mali",
+     "author": "",
+     "publisher": "Boston University African Studies",
+     "type": "Translation of a primary text",
+     "kind": "Translated excerpt of al-Umari, with teaching notes",
+     "date": "Undated",
+     "url": "https://www.bu.edu/africa/outreach/teachingresources/history/k_o_mali/",
+     "note": "Added by the Lab, not from the original list. The excerpt is cited to Levtzion and Hopkins, Corpus of Early Arabic Sources for West African History (1981). The page is undated and gives no author."
+    },
+    {
+     "n": 3,
+     "title": "Mansa Musa",
+     "author": "",
+     "publisher": "Wikipedia",
+     "type": "Secondary",
+     "kind": "Encyclopedia entry",
+     "date": "Retrieved 2026",
+     "url": "https://en.wikipedia.org/wiki/Mansa_Musa",
+     "note": "Added by the Lab, not from the original list. It is a general, user-edited reference, so check anything you rely on against the works it cites."
+    },
+    {
+     "n": 4,
+     "title": "Ibn Battuta in Black Africa",
+     "author": "",
+     "publisher": "Encyclopedia.com",
+     "type": "Secondary",
+     "kind": "Encyclopedia entry",
+     "date": "Undated",
+     "url": "https://encyclopedia.com/arts/culture-magazines/ibn-battuta-black-africa",
+     "note": "Added by the Lab, not from the original list. It says Ibn Battuta visited Mali in 1352 to 1354 and was received at the court of Mansa Suleyman, 'Mansa Musa's brother'. It gives no date for Musa's death."
+    },
+    {
+     "n": 5,
+     "title": "Mansa Musa I",
+     "author": "",
+     "publisher": "World History Encyclopedia",
+     "type": "Secondary",
+     "kind": "Encyclopedia article",
+     "date": "Undated on the page read",
+     "url": "https://worldhistory.org/Mansa_Musa_I",
+     "note": "Added by the Lab, not from the original list. It gives Musa's reign as 1312 to 1337 and his brother Sulayman's as about 1341 to 1360. It does not mention Ibn Battuta."
+    }
+   ],
+   "report": {
+    "correction": "Mansa Musa's reign is documented in medieval Arabic accounts, including those of al-Umari and Ibn Battuta, though al-Umari probably never met him, Ibn Battuta visited decades later, and the wealth figures should be read with care.",
+    "explanation": "The claim fails because written accounts exist. The harder question is how good they are. The sources read show that the main writers were not eyewitnesses to Musa's visit and that some figures are rhetorical.",
+    "inaccuracies": [
+     {
+      "quote": "known only through legends",
+      "status": "contradicted",
+      "refs": [
+       1,
+       2,
+       3
+      ],
+      "text": "Levtzion's abstract names al-Umari, who wrote in 1342–9, and Ibn Battuta, who toured Mali in 1352–53. Source 2 is a translated excerpt of al-Umari that describes Musa's visit to Cairo in 1324."
+     },
+     {
+      "quote": "no historical accounts documenting his reign",
+      "status": "contradicted",
+      "refs": [
+       1,
+       2,
+       3
+      ],
+      "text": "Levtzion's abstract calls Ibn Battuta's account 'a first-rate historical document'. Wikipedia says much of what is known about Musa comes from Arabic sources written after his pilgrimage."
+     }
+    ],
+    "ladder": [
+     {
+      "text": "Mansa Musa is known only from legends.",
+      "status": "contradicted"
+     },
+     {
+      "text": "Medieval Arabic writers recorded Mansa Musa and the Mali Empire.",
+      "status": "strong"
+     },
+     {
+      "text": "Al-Umari relied on informants in Cairo rather than seeing Musa himself.",
+      "status": "strong"
+     },
+     {
+      "text": "Ibn Battuta visited Mali under Musa's brother, not Musa.",
+      "status": "strong"
+     },
+     {
+      "text": "The reported figures for his gold and caravans are impressions rather than records.",
+      "status": "plausible"
+     }
+    ],
+    "uncertainties": [
+     "Whether the wealth figures in the Arabic sources are accurate.",
+     "The sources read do not show what Mali's own traditions said at the time."
+    ],
+    "disagreements": [
+     "No disagreement is reported in the sources read, but sources 2 and 3 differ on detail: source 2 is a translation of one writer's account, while source 3 summarises several writers and notes that some figures are 'rhetorical rather than statistical'."
+    ],
+    "note": "This report draws on one abstract, one translated excerpt and three encyclopedia entries. The article's full text was not read. Treat it as a starting point and test it against your own research."
+   },
+   "learn": "Separate 'documented' from 'reliable'. A claim of 'no records' is easy to disprove, but the better question is who wrote each record, how they knew, and when. A writer who heard a story in Cairo is a different kind of source from an eyewitness."
+  },
+  {
+   "id": "009",
+   "period": "medieval",
+   "subject": "Medieval Europe",
+   "title": "The Birth of Universal Rights",
+   "difficulty": "Intermediate",
+   "description": "A claim about what Magna Carta set out to do in 1215.",
+   "claim": "Magna Carta was created in 1215 to establish universal democratic rights for all English citizens.",
+   "status": "open",
+   "leads": [
+    "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/medieval/magna-carta/",
+    "https://www.parliament.uk/magnacarta/",
+    "https://www.archives.gov/exhibits/featured-documents/magna-carta/legacy.html"
+   ],
+   "context": "Magna Carta was agreed between King John and rebel barons at Runnymede in June 1215, and was reissued several times afterwards.",
+   "deskNote": "All three are modern institutional pages. They give the facts but not the text of the charter itself.",
+   "sources": [
+    {
+     "n": 1,
+     "title": "Magna Carta",
+     "author": "",
+     "publisher": "The National Archives (UK)",
+     "type": "Secondary",
+     "kind": "Institutional explainer",
+     "date": "Undated",
+     "url": "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/medieval/magna-carta/",
+     "note": "It does not say who counted as a 'free man'."
+    },
+    {
+     "n": 2,
+     "title": "Magna Carta",
+     "author": "",
+     "publisher": "UK Parliament",
+     "type": "Secondary",
+     "kind": "Institutional page",
+     "date": "Undated (© 2026)",
+     "url": "https://www.parliament.uk/magnacarta/",
+     "note": "Only the main page was read. It does not discuss free men or later reissues."
+    },
+    {
+     "n": 3,
+     "title": "Magna Carta Legacy",
+     "author": "",
+     "publisher": "U.S. National Archives",
+     "type": "Secondary",
+     "kind": "Exhibit page",
+     "date": "Published 6 October 2015, modified 4 December 2019",
+     "url": "https://www.archives.gov/exhibits/featured-documents/magna-carta/legacy.html",
+     "note": "The page names the pope of 1215 as 'Innocent II'. That is an error: the British Library (source 4) says Innocent III annulled the charter. Treat the page with care and check its other details elsewhere."
+    },
+    {
+     "n": 4,
+     "title": "Shameful and demeaning: the annulment of Magna Carta",
+     "author": "",
+     "publisher": "The British Library",
+     "type": "Secondary",
+     "kind": "Institutional blog post",
+     "date": "Undated on the page read",
+     "url": "https://www.bl.uk/stories/blogs/posts/shameful-and-demeaning-the-annulment-of-magna-carta",
+     "note": "Added by the Lab, not from the original list. It says Pope Innocent III annulled the charter in a bull of 24 August 1215, and that its terms applied only to the elite, the nobles and barons."
+    },
+    {
+     "n": 5,
+     "title": "Magna Carta",
+     "author": "",
+     "publisher": "World History Encyclopedia",
+     "type": "Secondary",
+     "kind": "Encyclopedia article",
+     "date": "Undated on the page read",
+     "url": "https://www.worldhistory.org/Magna_Carta/",
+     "note": "Added by the Lab, not from the original list. It says the charter was sealed on 15 June 1215 and that Innocent III declared it illegal and invalid. It says the charter protected freemen, who were under a quarter of the population."
+    }
+   ],
+   "report": {
+    "correction": "Magna Carta was a 1215 settlement in a political crisis between King John and rebel barons. It mainly protected the powerful, and its reputation as a wider charter of liberties grew over later centuries. The pope annulled it in August 1215, and later reissues gave it lasting force.",
+    "explanation": "The three sources agree that it came out of a baronial uprising. The claim of 'universal democratic rights' does not match what they say, although they differ on how far it reached and how it was later used.",
+    "inaccuracies": [
+     {
+      "quote": "universal democratic rights",
+      "status": "contradicted",
+      "refs": [
+       2,
+       3
+      ],
+      "text": "UK Parliament says it 'was not intended to be a great charter of rights for all people'. The U.S. National Archives says it 'granted concessions to few but the powerful baronial families'. None of the three pages describes a democracy."
+     },
+     {
+      "quote": "all English citizens",
+      "status": "contradicted",
+      "refs": [
+       1,
+       3,
+       4,
+       5
+      ],
+      "text": "The National Archives says no free man could be punished without lawful judgement. The U.S. National Archives says 'any freeman' replaced 'any baron', which it says eventually helped extend its reach. Neither page says who counted as a free man, and the third says concessions went to the Church, merchants and townsmen. The British Library says its terms applied only to the elite. World History Encyclopedia says it protected freemen, who were under a quarter of the population."
+     }
+    ],
+    "ladder": [
+     {
+      "text": "Magna Carta was sealed in 1215 after a baronial uprising against King John.",
+      "status": "established"
+     },
+     {
+      "text": "Magna Carta mainly protected the barons and the Church.",
+      "status": "strong"
+     },
+     {
+      "text": "Magna Carta established democratic rights for all.",
+      "status": "contradicted"
+     },
+     {
+      "text": "Later reissues and interpretations widened its meaning over time.",
+      "status": "strong"
+     },
+     {
+      "text": "The 1215 text gave rights to every English person.",
+      "status": "contradicted"
+     }
+    ],
+    "uncertainties": [
+     "Who exactly counted as a 'free man' in 1215 is not explained in the pages read.",
+     "The pages summarise the charter and do not quote its clauses."
+    ],
+    "disagreements": [
+     "Emphasis: the National Archives stresses free men and the Church, Parliament stresses the barons, and the U.S. National Archives says its reach extended to most English people only eventually."
+    ],
+    "note": "This report draws on three institutional summaries and two further pages, not the charter text. One page contains a confirmed error. Treat it as a starting point and test it against your own research."
+   },
+   "learn": "Ask what a document was meant to do at the time, and separate that from what people later said it meant. A text's legacy can be larger than its original purpose, and a claim can mix the two."
+  },
+  {
+   "id": "010",
+   "period": "precolumbian",
+   "subject": "Maya Civilisation",
+   "title": "The Disappearing Civilisation",
+   "difficulty": "Intermediate",
+   "description": "A claim about what happened to the Maya around the ninth century.",
+   "claim": "The Maya civilisation disappeared completely around the ninth century.",
+   "status": "preparing",
+   "leads": [
+    "https://academic.oup.com/edited-volume/27948/chapter-abstract/211886440",
+    "https://www.ncei.noaa.gov/sites/default/files/2021-11/7%20Drought%20and%20the%20Ancient%20Maya%20Civilization%20-%20FINAL%20OCT%202021.pdf"
+   ],
+   "context": "The Classic Maya built cities across southern Mesoamerica. Many southern cities were abandoned between roughly 800 and 950 CE.",
+   "deskNote": "Source 1 shows only the start of an abstract. Neither source speaks about Maya people today, so part of the claim cannot be tested here.",
+   "sources": [
+    {
+     "n": 1,
+     "title": "The Classic Maya Collapse (in The Oxford Handbook of Mesoamerican Archaeology)",
+     "author": "David Webster",
+     "publisher": "Oxford University Press (Oxford Academic)",
+     "type": "Secondary",
+     "kind": "Handbook chapter",
+     "date": "24 September 2012",
+     "url": "https://academic.oup.com/edited-volume/27948/chapter/211886440",
+     "note": "Abstract only, and it is cut off. It says nothing visible about what happened afterwards. The original list gave a slightly different address."
+    },
+    {
+     "n": 2,
+     "title": "Drought and the Ancient Maya Civilization",
+     "author": "",
+     "publisher": "NOAA National Centers for Environmental Information",
+     "type": "Secondary",
+     "kind": "Science-agency explainer",
+     "date": "October 2021",
+     "url": "https://www.ncei.noaa.gov/sites/default/files/2021-11/7%20Drought%20and%20the%20Ancient%20Maya%20Civilization%20-%20FINAL%20OCT%202021.pdf",
+     "note": "No author is shown. It names no cities and does not discuss the Maya who live today."
+    }
+   ],
+   "report": {
+    "correction": "Many Classic Maya cities in the southern lowlands were abandoned between about 800 and 950 CE. The sources read do not say that Maya people or culture vanished, and they do not address continuity directly.",
+    "explanation": "The sources on the desk cannot settle how far the claim is wrong. They support a major decline of southern cities. They are silent on what continued, so that part needs a source of your own.",
+    "inaccuracies": [
+     {
+      "quote": "disappeared completely",
+      "status": "unsupported",
+      "refs": [
+       1,
+       2
+      ],
+      "text": "NOAA says many southern cities were abandoned and most cultural activities ceased there between 800 and 950 CE. 'Many southern cities' is not 'the civilisation', and NOAA says the Maya were later 'assimilated' into other Mesoamerican civilizations until the Spanish Conquest. That wording is unclear, so it does not show that the people disappeared."
+     },
+     {
+      "quote": "around the ninth century",
+      "status": "plausible",
+      "refs": [
+       2
+      ],
+      "text": "NOAA places the abandonment of many southern cities between 800 and 950 CE, and the driest period of the last 2,000 years between 800 and 1000 CE. It describes a process over decades, not a single year."
+     }
+    ],
+    "ladder": [
+     {
+      "text": "The Maya civilisation disappeared completely in the ninth century.",
+      "status": "unsupported"
+     },
+     {
+      "text": "Many southern Maya cities were abandoned between about 800 and 950 CE.",
+      "status": "strong"
+     },
+     {
+      "text": "Severe drought contributed to the collapse.",
+      "status": "plausible"
+     },
+     {
+      "text": "Maya people and culture continued after the collapse.",
+      "status": "insufficient"
+     }
+    ],
+    "uncertainties": [
+     "What happened to Maya people and cities in other regions is not covered by the sources read.",
+     "The causes of the collapse. NOAA lists drought, overpopulation, deforestation, soil erosion and disease as possible factors."
+    ],
+    "disagreements": [
+     "The causes are discussed rather than settled: NOAA says drought records 'support a strong correlation' with the cultural break, but it also lists several other factors."
+    ],
+    "note": "This report draws on one truncated abstract and one agency explainer. The continuity part of the claim was not tested, and a source that covers it is needed. Treat it as a starting point and test it against your own research."
+   },
+   "learn": "Learn to say what a source cannot show. Two sources about a collapse can confirm that cities were abandoned without telling you whether a people survived. Marking a point 'insufficient evidence' is a real result, and it tells you what to look for next."
+  },
+  {
+   "id": "011",
+   "period": "precolumbian",
+   "subject": "Inca Civilisation",
+   "title": "A Civilisation Without Writing?",
+   "difficulty": "Introductory",
+   "description": "A claim about record keeping in the Inca world.",
+   "claim": "The Incas had no system of record keeping because they did not use conventional alphabetic writing.",
+   "status": "open",
+   "leads": [
+    "https://academic.oup.com/edited-volume/34666/chapter-abstract/295371153"
+   ],
+   "context": "The Inca state ruled much of the Andes in the fifteenth and sixteenth centuries. It had no alphabetic writing, but it kept records on knotted cords called khipu (quipu).",
+   "deskNote": "The Oxford chapter from the original list could not be opened. Sources 1 to 3 were added by the Lab.",
+   "sources": [
+    {
+     "n": 1,
+     "title": "Quipu/Counting record",
+     "author": "",
+     "publisher": "Smithsonian National Museum of the American Indian",
+     "type": "Primary object (catalogue record)",
+     "kind": "Museum object record",
+     "date": "Object dated AD 1450–1532; page undated",
+     "url": "https://si.edu/object/quipucounting-record%3ANMAI_154591",
+     "note": "Added by the Lab, not from the original list. A catalogue entry for a cotton cord object, attributed as 'probably Inka'. It says nothing about what it recorded."
+    },
+    {
+     "n": 2,
+     "title": "History of Khipus and Empires Undeciphered",
+     "author": "Sabine Hyland",
+     "publisher": "Google Arts & Culture",
+     "type": "Secondary",
+     "kind": "Online exhibit",
+     "date": "Undated",
+     "url": "https://artsandculture.google.com/story/RAXhNJOYeqMCyQ",
+     "note": "Added by the Lab, not from the original list. A popular exhibit, so check its claims against specialist work."
+    },
+    {
+     "n": 3,
+     "title": "A Personal History of Knot Knowing",
+     "author": "Gary Urton",
+     "publisher": "KNOW, vol. 1, no. 2, pp. 373–385 (University of Chicago Press)",
+     "type": "Secondary",
+     "kind": "Scholarly essay",
+     "date": "1 September 2017",
+     "url": "https://www.journals.uchicago.edu/doi/full/10.1086/693383",
+     "note": "Added by the Lab, not from the original list. Only the opening text was read."
+    },
+    {
+     "n": 4,
+     "title": "Oxford Academic chapter (could not be opened)",
+     "author": "",
+     "publisher": "Not yet checked",
+     "type": "Not yet checked",
+     "kind": "",
+     "date": "",
+     "url": "https://academic.oup.com/edited-volume/34666/chapter-abstract/295371153",
+     "note": "This link is from the original research list. Its title and contents have not been confirmed, and nothing in the report rests on it."
+    }
+   ],
+   "report": {
+    "correction": "The Inca used khipus, knotted cords, to keep administrative and numerical records. Numerical records are largely understood, but khipus that may hold other kinds of information are largely undeciphered.",
+    "explanation": "The claim treats 'no alphabetic writing' as 'no record keeping'. The sources read show that the Inca kept detailed records another way. What remains open is how much more the cords could encode.",
+    "inaccuracies": [
+     {
+      "quote": "no system of record keeping",
+      "status": "contradicted",
+      "refs": [
+       2,
+       3
+      ],
+      "text": "Urton says the Inka had no writing system but used khipus for record keeping, and that most record base-10 quantities such as census and tribute. Hyland says bureaucrats used them for demographic data, labour tribute, inventories and ritual offerings."
+     },
+     {
+      "quote": "because they did not use conventional alphabetic writing",
+      "status": "contradicted",
+      "refs": [
+       2,
+       3
+      ],
+      "text": "The inference does not hold. Both authors describe an organised record system without an alphabet. Whether khipus count as a form of writing is a separate question that the sources read do not settle."
+     }
+    ],
+    "ladder": [
+     {
+      "text": "The Inca had no way of keeping records.",
+      "status": "contradicted"
+     },
+     {
+      "text": "The Inca used khipus to record numbers and administrative information.",
+      "status": "strong"
+     },
+     {
+      "text": "Some khipus encoded narrative information such as histories or poetry.",
+      "status": "insufficient"
+     },
+     {
+      "text": "Scholars have fully deciphered the khipus.",
+      "status": "contradicted"
+     },
+     {
+      "text": "Khipus count as a form of writing.",
+      "status": "insufficient"
+     }
+    ],
+    "uncertainties": [
+     "How much of the khipu record can ever be read. Urton calls decipherment 'largely, though not entirely, elusive'.",
+     "Whether khipus encoded narrative. Hyland says some reportedly did, while Urton says narrative khipus are largely unreadable."
+    ],
+    "disagreements": [
+     "Urton estimates that roughly a quarter to a third of nearly 1,000 surviving samples seem to use numbers as identifiers instead of quantities, which shows that even the numerical system has more than one use.",
+     "Whether to call khipus 'writing' is a definitional debate, and none of the sources read decides it."
+    ],
+    "note": "This report draws on one museum record and two general or opening-text sources. The Oxford chapter from the original list could not be opened. Treat it as a starting point and test it against your own research."
+   },
+   "learn": "A word like 'writing' needs a definition before it can be tested. If writing means an alphabet, the Inca had none, but that does not mean they had no records. Choosing the right test for the claim is part of checking it."
+  },
+  {
+   "id": "012",
+   "period": "colonial",
+   "subject": "Colonial India",
+   "title": "The Economic Impact of Colonialism",
+   "difficulty": "Advanced",
+   "description": "A claim about colonial rule and Indian manufacturing.",
+   "claim": "British colonial rule had no significant role in the decline of traditional Indian manufacturing industries.",
+   "status": "open",
+   "leads": [
+    "https://journals.sagepub.com/doi/10.1177/0971523118782755",
+    "https://mpra.ub.uni-muenchen.de/108977/1/MPRA_paper_108977.pdf"
+   ],
+   "context": "Britain ruled India from the mid-eighteenth century until 1947. Historians have long debated what happened to Indian manufacturing, especially hand-loom cotton, during that period.",
+   "deskNote": "Both sources are working papers, which are drafts that are not formally peer reviewed. Treat them with extra care. The journal article from the original list could not be opened.",
+   "sources": [
+    {
+     "n": 1,
+     "title": "Deindustrialisation and the Drain Theory: The Contours of Economic Degradation in British India",
+     "author": "Animesh Gadre",
+     "publisher": "MPRA Paper No. 108977, University Library of Munich",
+     "type": "Secondary",
+     "kind": "Working paper (literature review)",
+     "date": "28 July 2021",
+     "url": "https://mpra.ub.uni-muenchen.de/108977/1/MPRA_paper_108977.pdf",
+     "note": "A working paper posted in a repository that does not peer review. It reviews other scholars and gives its own conclusions."
+    },
+    {
+     "n": 2,
+     "title": "India's De-Industrialization Under British Rule: New Ideas, New Evidence",
+     "author": "",
+     "publisher": "National Bureau of Economic Research, Working Paper 10586",
+     "type": "Secondary",
+     "kind": "Working paper",
+     "date": "Date not shown on the page read",
+     "url": "https://www.nber.org/papers/w10586",
+     "note": "Added by the Lab, not from the original list. Abstract only. The authors are not shown on the page read."
+    },
+    {
+     "n": 3,
+     "title": "SAGE journal article (could not be opened)",
+     "author": "",
+     "publisher": "Not yet checked",
+     "type": "Not yet checked",
+     "kind": "",
+     "date": "",
+     "url": "https://journals.sagepub.com/doi/10.1177/0971523118782755",
+     "note": "This link is from the original research list. Its title and contents have not been confirmed, and nothing in the report rests on it."
+    }
+   ],
+   "report": {
+    "correction": "Historians continue to debate how much Indian manufacturing declined under British rule, where, and why, but the sources read do not support the view that colonial policy played no significant role.",
+    "explanation": "The claim is too strong. Several studies reviewed by Gadre name British tariffs, machine-made imports and competition among the causes. The same sources also name non-colonial factors and say that the scale and spread of the decline are disputed.",
+    "inaccuracies": [
+     {
+      "quote": "no significant role",
+      "status": "unsupported",
+      "refs": [
+       1,
+       2
+      ],
+      "text": "Gadre's review lists British tariff policy, machine-made cotton imports and Lancashire competition among the causes named by other scholars. The NBER abstract names a net transfer to Britain before 1815 among several causes."
+     },
+     {
+      "quote": "decline of traditional Indian manufacturing industries",
+      "status": "disputed",
+      "refs": [
+       1,
+       2
+      ],
+      "text": "The NBER abstract reports a fall in India's share of world industrial output from about 25% in 1750 to 2% in 1900, but a falling world share does not by itself show that Indian manufacturing shrank. Gadre finds evidence of deindustrialisation significant mainly for Gangetic Bihar and Bengal in the early nineteenth century, and reports disputes over whether handloom employment fell."
+     }
+    ],
+    "ladder": [
+     {
+      "text": "British rule had no significant role in the decline of Indian manufacturing.",
+      "status": "unsupported"
+     },
+     {
+      "text": "British policy and competition are named by several scholars as causes of decline.",
+      "status": "strong"
+     },
+     {
+      "text": "Non-colonial factors such as the collapse of Mughal power also contributed.",
+      "status": "plausible"
+     },
+     {
+      "text": "Historians agree on the size of the decline and its causes.",
+      "status": "disputed"
+     }
+    ],
+    "uncertainties": [
+     "The scale of decline outside Bengal and Bihar.",
+     "The reliability of census data on employment."
+    ],
+    "disagreements": [
+     "Gadre reports disputes over whether the decline was specific to India, whether hand-loom employment fell, how reliable the census data are, and whether the 'drain theory' holds. He himself finds the drain theory's core suppositions unsubstantiated while finding evidence of deindustrialisation that is strong in some regions."
+    ],
+    "note": "This report draws on two working papers and no peer-reviewed article was read in full. Some arguments are secondhand, through Gadre's review. Treat it as a starting point and test it against your own research."
+   },
+   "learn": "When a field is still debating, 'historians disagree' is not an escape from evidence. The useful step is to separate what is contested, such as scale and mechanism, from what the sources do show. Check also whether a source is peer reviewed."
+  }
+ ]
+}
+</script>
+<script>
+window.Lab=(function(){
+var DATA=JSON.parse(document.getElementById('lab-data').textContent);
+var LABELS={established:'Established fact',strong:'Strongly supported',plausible:'Plausible but unconfirmed',disputed:'Disputed interpretation',unsupported:'Unsupported claim',contradicted:'Contradicted by evidence',insufficient:'Insufficient evidence'};
+var TONE={established:'',strong:'',plausible:'mid',disputed:'mid',insufficient:'mid',unsupported:'bad',contradicted:'bad'};
+var STATUS={open:'Open',preparing:'In preparation'};
+var NOTE_TYPES=['Alternative interpretation','Additional source','Contradictory evidence','Question about the research'];
+var root=document.getElementById('lab'),filt={period:'all',difficulty:'all',status:'all'},mem={},lastSel='',clearArmed=false,cur=null;
+function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function byId(id){return DATA.investigations.filter(function(i){return i.id===id})[0]}
+function period(id){return DATA.periods.filter(function(p){return p.id===id})[0]}
+function safeUrl(u){return /^https?:\/\/\S+$/i.test(u)?u:null}
+function chip(s){return '<span class="status '+TONE[s]+'">'+LABELS[s]+'</span>'}
+function ext(url,text){return '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(text)+' \u2197<span class="sr"> (opens in a new tab)</span></a>'}
+function key(id){return 'tl-v1-'+id}
+function load(id){var s=null;try{var r=localStorage.getItem(key(id));if(r)s=JSON.parse(r)}catch(e){}
+  s=s||mem[id]||{};if(!s.notes)s.notes=[];if(s.findings===undefined)s.findings=null;return s}
+function save(id,s){mem[id]=s;try{localStorage.setItem(key(id),JSON.stringify(s));return true}catch(e){return false}}
+function say(msg){var el=document.getElementById('savemsg');if(el)el.textContent=msg}
+
+function dashboard(){
+  var soon=function(n){return '<div class="tile soon" aria-disabled="true"><h3>'+n+'</h3><p>Coming soon</p></div>'};
+  return '<p class="crumb">The Thinking Lab</p>'+
+  '<h1 class="title" id="lab-h" tabindex="-1">The Thinking Lab</h1>'+
+  '<p class="lab-sub">An interactive laboratory for investigation, verification and critical thinking.</p>'+
+  '<p class="lab-quote">Don\u2019t inherit conclusions. Investigate them.</p>'+
+  '<h2 class="div-title">A \u00b7 Professional investigations</h2><div class="tiles-grid">'+
+  ['Root Cause Analysis','Escalation Triage','Data Integrity','Risk Assessment','Operational Decision Making'].map(soon).join('')+'</div>'+
+  '<h2 class="div-title">B \u00b7 Intellectual investigations</h2><div class="tiles-grid">'+
+  '<a class="tile live" href="#lab-history"><h3>Historical Verification</h3><p>'+DATA.investigations.length+' claims from the Indus Valley to colonial India. Check the sources and write your own finding.</p><span class="more">Open the library \u2192</span></a>'+
+  ['Mathematics','Probability','Logic','Engineering','Pattern Recognition','Thought Experiments'].map(soon).join('')+'</div>'+
+  '<p class="note" style="margin-top:32px">Your writing here stays in this browser. Nothing is sent anywhere, so please do not type personal details.</p>'+
+  '<p class="note" style="margin-top:8px">Reports are drafts that point to sources, not final answers. Last reviewed 19 December 2026. Check anything you rely on.</p>';
+}
+
+function matches(i){return (filt.period==='all'||i.period===filt.period)&&(filt.difficulty==='all'||i.difficulty===filt.difficulty)&&(filt.status==='all'||i.status===filt.status)}
+function card(i){
+  return '<article class="inv"><p class="cap">Investigation '+i.id+'</p><h3><a href="#lab-'+i.id+'">'+esc(i.title)+'</a></h3><p class="subj">'+esc(i.subject)+'</p><p>'+esc(i.description)+'</p>'+
+  '<div class="meta"><span class="pill">'+esc(i.difficulty)+'</span><span class="pill">'+STATUS[i.status]+'</span></div></article>';
+}
+function listHtml(){
+  var n=0,out='';
+  DATA.periods.forEach(function(p){
+    if(filt.period!=='all'&&filt.period!==p.id)return;
+    var all=DATA.investigations.filter(function(i){return i.period===p.id}),items=all.filter(matches);n+=items.length;
+    out+='<section class="period" aria-labelledby="p-'+p.id+'"><h2 id="p-'+p.id+'">'+esc(p.label)+'<span>'+items.length+(items.length===1?' investigation':' investigations')+'</span></h2>'+
+    (items.length?'<div class="inv-list">'+items.map(card).join('')+'</div>':'<p class="empty">'+(all.length?'No investigations match these filters.':'No investigations here yet.')+'</p>')+'</section>';
+  });
+  return {html:out,n:n};
+}
+function library(){
+  var chips='<button type="button" class="chipbtn" data-period="all" aria-pressed="'+(filt.period==='all')+'">All periods</button>'+
+   DATA.periods.map(function(p){return '<button type="button" class="chipbtn" data-period="'+p.id+'" aria-pressed="'+(filt.period===p.id)+'">'+esc(p.label)+'</button>'}).join('');
+  var sel=function(id,label,opts,val){return '<label class="fsel">'+label+'<select id="'+id+'">'+opts.map(function(o){return '<option value="'+o[0]+'"'+(val===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label>'};
+  var L=listHtml();
+  return '<p class="crumb"><a href="#lab">The Thinking Lab</a> / Historical Verification</p>'+
+  '<h1 class="title" id="lab-h" tabindex="-1">Historical Verification</h1>'+
+  '<p class="lab-sub">A research library of historical statements. Each one may be wrong, incomplete or hard to settle. Read the sources, then decide for yourself.</p>'+
+  '<div class="filters"><div><p class="cap" style="margin:0 0 6px">Period</p><div class="chips" id="f-periods">'+chips+'</div></div>'+
+  sel('f-diff','Difficulty',[['all','All'],['Introductory','Introductory'],['Intermediate','Intermediate'],['Advanced','Advanced']],filt.difficulty)+
+  sel('f-status','Status',[['all','All'],['open','Open'],['preparing','In preparation']],filt.status)+'</div>'+
+  '<p class="note" id="inv-count" role="status" aria-live="polite">'+L.n+(L.n===1?' investigation shown':' investigations shown')+'</p><div id="inv-results">'+L.html+'</div>';
+}
+
+function srcHtml(s){
+  return '<li class="src" id="src-'+s.n+'"><p class="cap">Source '+s.n+' \u00b7 '+esc(s.type)+(s.kind?' \u00b7 '+esc(s.kind):'')+'</p><h3>'+esc(s.title)+'</h3>'+
+  '<p class="by">'+(s.author?esc(s.author)+' \u00b7 ':'')+esc(s.publisher)+(s.date?' \u00b7 '+esc(s.date):'')+'</p>'+
+  '<p>'+esc(s.note)+'</p><p>'+ext(s.url,'Open the source')+'</p></li>';
+}
+function findingsPanel(f){
+  var srcs=(f.sources||'').split(/\r?\n/).map(function(x){return x.trim()}).filter(Boolean);
+  var h='<div class="panel"><h3>Your findings</h3>';
+  if(f.quote)h+='<p class="cap" style="margin:0">Part you questioned</p><blockquote class="pre">'+esc(f.quote)+'</blockquote>';
+  if(f.corrected)h+='<p class="cap" style="margin:0">Your corrected statement</p><p class="pre">'+esc(f.corrected)+'</p>';
+  if(f.reasoning)h+='<p class="cap" style="margin:0">Your reasoning</p><p class="pre">'+esc(f.reasoning)+'</p>';
+  if(srcs.length)h+='<p class="cap" style="margin:0">Your sources (not verified by the Lab)</p><ul>'+srcs.map(function(u){var s=safeUrl(u);return '<li class="pre">'+(s?ext(s,u):esc(u))+'</li>'}).join('')+'</ul>';
+  return h+'</div>';
+}
+function reportHtml(inv,st){
+  var r=inv.report,h='<section class="ws-sec" aria-labelledby="sd-h"><h2 id="sd-h" tabindex="-1">D \u00b7 Evidence report</h2>';
+  h+='<div class="cmp">'+findingsPanel(st.findings)+'<div class="panel"><h3>Evidence-based correction</h3><p>'+esc(r.correction)+'</p><p>'+esc(r.explanation)+'</p></div></div>';
+  h+='<div class="panel"><h3>Original statement</h3><blockquote>'+esc(inv.claim)+'</blockquote></div>';
+  h+='<div class="panel"><h3>Identified inaccuracies</h3>'+r.inaccuracies.map(function(a){
+    return '<div class="found"><blockquote>\u201c'+esc(a.quote)+'\u201d</blockquote><div>'+chip(a.status)+'</div><p>'+esc(a.text)+'</p><p class="note">Sources: '+a.refs.join(', ')+'</p></div>'}).join('')+'</div>';
+  h+='<div class="panel"><h3>Where each statement stands</h3><ul class="ladder">'+r.ladder.map(function(l){return '<li>'+chip(l.status)+'<span>'+esc(l.text)+'</span></li>'}).join('')+'</ul></div>';
+  h+='<div class="panel"><h3>Remaining uncertainties</h3><ul>'+r.uncertainties.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
+  h+='<div class="panel"><h3>Scholarly disagreements</h3><ul>'+r.disagreements.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
+  h+='<p class="note">'+esc(r.note)+'</p></section>';
+  return h;
+}
+function notesHtml(inv,st){
+  var h='<section class="ws-sec" aria-labelledby="se-h"><h2 id="se-h">E \u00b7 Challenge this assessment</h2>'+
+  '<p>Disagree, or found something the report missed? Add an alternative interpretation, another source, contradictory evidence or a question. The Lab does not mark these as wrong, and it has not verified them.</p>';
+  if(st.notes.length)h+='<div class="panel"><h3>Your notes (saved in this browser only)</h3><ul class="ladder">'+st.notes.map(function(n,i){
+    var s=safeUrl(n.url||'');return '<li style="display:block"><span class="pill">'+esc(n.type)+'</span> <span class="pre">'+esc(n.text)+'</span>'+(s?'<br>'+ext(s,n.url):'')+' <button type="button" class="ghost" data-act="rm-note" data-i="'+i+'">Remove</button><br><span class="note">Not independently verified.</span></li>'}).join('')+'</ul></div>';
+  h+='<form class="form" id="note-form" novalidate><div class="field"><label for="n-type">Type of note</label><select id="n-type">'+NOTE_TYPES.map(function(t){return '<option>'+t+'</option>'}).join('')+'</select></div>'+
+  '<div class="field"><label for="n-text">Your note</label><textarea id="n-text" maxlength="1500" rows="4"></textarea></div>'+
+  '<div class="field"><label for="n-url">Source web address (optional)</label><input id="n-url" maxlength="500" type="url" inputmode="url" autocomplete="off" placeholder="https://"></div>'+
+  '<div class="actions"><button class="btn" type="submit">Save my note</button><span class="note" id="note-msg" role="status" aria-live="polite"></span></div></form></section>';
+  return h;
+}
+function workspace(id){
+  var inv=byId(id),p=period(inv.period),st=load(id),i=DATA.investigations.indexOf(inv),prev=DATA.investigations[i-1],next=DATA.investigations[i+1];
+  cur=id;clearArmed=false;lastSel='';
+  var h='<p class="crumb"><a href="#lab">The Thinking Lab</a> / <a href="#lab-history">Historical Verification</a> / '+inv.id+'</p>'+
+  '<header class="ws-head"><p class="cap" style="margin:0">Investigation '+inv.id+' \u00b7 '+esc(p.label)+' \u00b7 '+esc(inv.subject)+'</p>'+
+  '<h1 class="title" id="lab-h" tabindex="-1">'+esc(inv.title)+'</h1><div class="meta"><span class="pill">'+esc(inv.difficulty)+'</span><span class="pill">'+STATUS[inv.status]+'</span></div></header>';
+  h+='<section class="ws-sec" aria-labelledby="sa-h"><h2 id="sa-h">A \u00b7 The claim</h2><div class="specimen"><span class="tag">Specimen '+inv.id+' \u00b7 Claim under investigation</span><blockquote id="claim">'+esc(inv.claim)+'</blockquote></div>';
+  if(inv.status!=='open'){
+    h+='<p class="empty">This investigation is being prepared. The research desk and evidence report will be added once its sources have been checked.</p></section>';
+  }else{
+    h+='<p><strong>Context.</strong> '+esc(inv.context)+'</p><p><strong>How to investigate</strong></p><ol>'+DATA.instructions.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></section>';
+    h+='<section class="ws-sec" aria-labelledby="sb-h"><h2 id="sb-h">B \u00b7 Research desk</h2><p>'+esc(inv.deskNote||'')+' Open the sources and read them yourself.</p><ul class="src-list">'+inv.sources.map(srcHtml).join('')+'</ul></section>';
+    var f=st.findings||{};
+    h+='<section class="ws-sec" aria-labelledby="sc-h"><h2 id="sc-h">C \u00b7 Your findings</h2><form class="form" id="find-form" novalidate>'+
+    '<div class="field"><label for="f-quote">The part I think is inaccurate or unsupported</label><p class="help">Type or paste it, or select words in the claim above and use the button.</p><textarea id="f-quote" maxlength="600" rows="2">'+esc(f.quote||'')+'</textarea><div class="actions"><button type="button" class="ghost" data-act="use-sel">Use my selection from the claim</button><span class="note" id="sel-msg" role="status" aria-live="polite"></span></div></div>'+
+    '<div class="field"><label for="f-corrected">My corrected statement</label><textarea id="f-corrected" maxlength="1500" rows="3">'+esc(f.corrected||'')+'</textarea></div>'+
+    '<div class="field"><label for="f-reasoning">My reasoning</label><textarea id="f-reasoning" maxlength="6000" rows="6">'+esc(f.reasoning||'')+'</textarea></div>'+
+    '<div class="field"><label for="f-sources">Sources I used</label><p class="help">One web address per line.</p><textarea id="f-sources" maxlength="1500" rows="3">'+esc(f.sources||'')+'</textarea></div>'+
+    '<div class="actions"><button class="btn" type="submit">'+(f.submitted?'Update my findings':'Submit my findings')+'</button><button class="ghost" type="button" data-act="clear">Clear my findings</button><span class="note" id="savemsg" role="status" aria-live="polite">Saved only in this browser. Please do not include personal details.</span></div></form></section>';
+    if(f.submitted){h+=reportHtml(inv,st)+notesHtml(inv,st)+'<section class="ws-sec" aria-labelledby="sf-h"><h2 id="sf-h">F \u00b7 What did you learn?</h2><p>'+esc(inv.learn)+'</p></section>'}
+    else h+='<section class="ws-sec" aria-labelledby="sd-h"><h2 id="sd-h">D \u00b7 Evidence report</h2><p class="empty">The evidence report opens after you submit your findings. Investigate first, then compare.</p></section>';
+  }
+  h+='<nav class="pn" aria-label="Investigations">'+(prev?'<a href="#lab-'+prev.id+'">\u2190 '+prev.id+' '+esc(prev.title)+'</a>':'<span></span>')+(next?'<a href="#lab-'+next.id+'">'+next.id+' '+esc(next.title)+' \u2192</a>':'<span></span>')+'</nav>';
+  return h;
+}
+
+function readForm(){return {quote:document.getElementById('f-quote').value,corrected:document.getElementById('f-corrected').value,reasoning:document.getElementById('f-reasoning').value,sources:document.getElementById('f-sources').value}}
+function draft(){
+  var st=load(cur),f=readForm(),was=st.findings&&st.findings.submitted;
+  f.submitted=!!was;st.findings=f;var ok=save(cur,st);say(ok?'Saved only in this browser.':'Could not save in this browser. Your text stays until you leave this page.');
+}
+document.addEventListener('selectionchange',function(){
+  var s=window.getSelection();if(!s||s.isCollapsed)return;var c=document.getElementById('claim');
+  if(c&&c.contains(s.anchorNode)&&c.contains(s.focusNode))lastSel=s.toString().trim();
+});
+root.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('#find-form'))draft()});
+root.addEventListener('submit',function(e){
+  if(e.target.id==='find-form'){
+    e.preventDefault();var st=load(cur),f=readForm();
+    if(!f.corrected.trim()&&!f.reasoning.trim()){say('Write a corrected statement or your reasoning before you submit.');return}
+    f.submitted=true;st.findings=f;var ok=save(cur,st);
+    show('lab-inv',cur,'sd-h');say(ok?'Saved only in this browser.':'Could not save in this browser. Your text stays until you leave this page.');
+  }else if(e.target.id==='note-form'){
+    e.preventDefault();var t=document.getElementById('n-text').value.trim(),u=document.getElementById('n-url').value.trim(),m=document.getElementById('note-msg');
+    if(!t){m.textContent='Write your note first.';return}
+    if(u&&!safeUrl(u)){m.textContent='The web address must start with http:// or https://.';return}
+    var st=load(cur);st.notes.push({type:document.getElementById('n-type').value,text:t,url:u});var ok=save(cur,st);
+    show('lab-inv',cur,'se-h');var mm=document.getElementById('note-msg');if(mm)mm.textContent=ok?'Note saved in this browser.':'Could not save in this browser. The note stays until you leave this page.';
+  }
+});
+root.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act],[data-period]');if(!b)return;
+  if(b.dataset.period){filt.period=b.dataset.period;refresh();return}
+  var a=b.dataset.act;
+  if(a==='use-sel'){var m=document.getElementById('sel-msg');
+    if(lastSel){document.getElementById('f-quote').value=lastSel;m.textContent='Added.';draft()}else m.textContent='Select some words in the claim first.'}
+  else if(a==='clear'){
+    if(!clearArmed){clearArmed=true;b.textContent='Click again to clear';return}
+    var st=load(cur);st.findings=null;save(cur,st);show('lab-inv',cur,null)}
+  else if(a==='rm-note'){var st2=load(cur);st2.notes.splice(+b.dataset.i,1);save(cur,st2);show('lab-inv',cur,'se-h')}
+});
+root.addEventListener('change',function(e){
+  if(e.target.id==='f-diff'){filt.difficulty=e.target.value;refresh()}
+  if(e.target.id==='f-status'){filt.status=e.target.value;refresh()}
+});
+function refresh(){
+  var L=listHtml();document.getElementById('inv-results').innerHTML=L.html;
+  document.getElementById('inv-count').textContent=L.n+(L.n===1?' investigation shown':' investigations shown');
+  Array.prototype.forEach.call(document.querySelectorAll('#f-periods .chipbtn'),function(c){c.setAttribute('aria-pressed',String(c.dataset.period===filt.period))});
+}
+function show(view,id,focusId){
+  root.innerHTML=view==='lab'?dashboard():view==='lab-history'?library():workspace(id);
+  var t=document.getElementById(focusId||'lab-h');if(t){try{t.focus({preventScroll:true});if(focusId)t.scrollIntoView()}catch(e){}}
+}
+return {has:function(id){return !!byId(id)},render:function(view,id){show(view,id,null)}};
+})();
+</script>
 <script>
 (function(){
 var LINKEDIN="https://www.linkedin.com/in/venkata-sai-tarun-kasiraju-539538213/";
 var PROJECTS=[
-{name:"Telugu Panchangam Vedic Chronometer",status:"Live · v7.2",
- text:"A Panchangam that follows Andhra Pradesh and Telangana traditions, built as a single HTML file. It computes sunrise, Chandramana Masa and Lahiri ayanamsa, warns about Panchaka, and shows a sub-day clock in yāma, daṇḍa and muhūrta. It installs as a PWA, and a Play Store release is next.",
+{name:"Vedic Chronometer",status:"Live · v7.2",
+ text:"A Telugu Panchangam that follows Andhra Pradesh and Telangana traditions, built as a single HTML file. It computes sunrise, Chandramana Masa and Lahiri ayanamsa, warns about Panchaka, and shows a sub-day clock in yāma, daṇḍa and muhūrta. It installs as a PWA, and a Play Store release is next.",
  tags:["HTML","JavaScript","PWA","GitHub Pages"],url:"https://kvstarun94-create.github.io/panchangam-app/",cta:"Open the app"},
 {name:"The Grimoire of Dreams",status:"Private · V7",
  text:"A writing environment I designed for my own articles, stories and thoughts. It reads as a 3D book with a spellbook theme and a terminal theme. Under the cover it is built like a small publishing system.",
@@ -149,10 +1792,14 @@ function render(view){
 
 var links=document.querySelectorAll('.bar nav a[href^="#"]');
 function route(){
-  var h=location.hash.slice(1); if(h!=='projects'&&h!=='about')h='home';
+  var h=location.hash.slice(1),labId=null;
+  if(h==='lab'||h==='lab-history'){}
+  else if(/^lab-\d{3}$/.test(h)&&Lab.has(h.slice(4))){labId=h.slice(4);h='lab-inv'}
+  else if(h!=='projects'&&h!=='about')h='home';
+  var nk=h.indexOf('lab')===0?'lab':h;
   document.querySelectorAll('[data-view]').forEach(function(e){e.hidden=e.dataset.view.split(' ').indexOf(h)<0});
-  links.forEach(function(a){a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
-  render(h);window.scrollTo(0,0);
+  links.forEach(function(a){a.hash==='#'+nk?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  render(h);if(h.indexOf('lab')===0)Lab.render(h,labId);window.scrollTo(0,0);
 }
 addEventListener('hashchange',route);route();
 
@@ -184,6 +1831,7 @@ function draw(){
   cx.lineWidth=1;cx.globalAlpha=0.8;ribs.forEach(function(s){line(s,w,h)});
   cx.globalAlpha=0.45;[0,6,12,18,24,30].forEach(function(i){line(ribs.map(function(s){return s[i]}),w,h)});
 }
+document.getElementById('skip').addEventListener('click',function(){document.getElementById('main').focus()});
 var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 cv.addEventListener('pointerdown',function(e){drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',function(e){if(!drag)return;yaw+=(e.clientX-drag[0])*0.01;pitch=Math.max(-1.2,Math.min(1.2,pitch+(e.clientY-drag[1])*0.01));drag=[e.clientX,e.clientY];held=Date.now()});
@@ -223,6 +1871,47 @@ setInterval(function(){
   if(document.hidden)return;secs++;show();
   try{localStorage.setItem(KEY,JSON.stringify({secs:secs}))}catch(e){}
 },1000);
+
+/* Word jumble: edit the WORDS list to change the puzzle */
+var WORDS=[
+ {w:"ESCALATION",h:"Raising a problem to someone with more authority."},
+ {w:"TRIAGE",h:"Sorting cases by how urgent they are."},
+ {w:"ORNITHOPTER",h:"An aircraft that flies by flapping its wings."},
+ {w:"PANCHANGAM",h:"A Hindu almanac that lists the day's time details."},
+ {w:"ABACUS",h:"A counting frame with beads on rods."},
+ {w:"AILERON",h:"The hinged part of a wing that makes an aircraft roll."}
+];
+var order=[],pos=0,solved=0,done=false,J=function(i){return document.getElementById(i)};
+function mix(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function scramble(w){var l=w.split(''),m;for(var n=0;n<20;n++){m=mix(l).join('');if(m!==w)return m}return m}
+function score(){J('jscore').textContent='Solved '+solved+' of '+WORDS.length+' this visit.'}
+function load(){
+  var cur=WORDS[order[pos]];done=false;
+  J('jtiles').innerHTML=scramble(cur.w).split('').map(function(c){return '<span>'+c+'</span>'}).join('');
+  J('jhint').textContent='Hint: '+cur.h+' ('+cur.w.length+' letters)';
+  J('jguess').value='';J('jmsg').textContent='';
+  J('jcheck').disabled=false;J('jshow').disabled=false;J('jguess').disabled=false;
+  J('jnext').disabled=true;score();
+}
+function start(){order=mix(WORDS.map(function(_,i){return i}));pos=0;solved=0;J('jnext').textContent='Next word';load();}
+J('jform').addEventListener('submit',function(e){
+  e.preventDefault();if(done)return;
+  var cur=WORDS[order[pos]];
+  if(J('jguess').value.trim().toUpperCase()===cur.w){
+    done=true;solved++;J('jmsg').textContent='Correct. '+cur.w+'.';
+    J('jcheck').disabled=true;J('jshow').disabled=true;J('jguess').disabled=true;J('jnext').disabled=false;score();J('jnext').focus();
+    if(pos===WORDS.length-1)finish();
+  }else{J('jmsg').textContent='Not quite. Try again or tap Show me.'}
+});
+J('jshow').addEventListener('click',function(){
+  if(done)return;done=true;var cur=WORDS[order[pos]];
+  J('jmsg').textContent='The word is '+cur.w+'.';
+  J('jcheck').disabled=true;J('jshow').disabled=true;J('jguess').disabled=true;J('jnext').disabled=false;
+  if(pos===WORDS.length-1)finish();
+});
+function finish(){J('jmsg').textContent+=' That was the last word. You solved '+solved+' of '+WORDS.length+'.';J('jnext').textContent='Play again'}
+J('jnext').addEventListener('click',function(){if(pos===WORDS.length-1){start()}else{pos++;load()}});
+start();
 })();
 </script>
 </body>
